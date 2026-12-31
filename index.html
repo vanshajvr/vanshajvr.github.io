@@ -343,7 +343,7 @@ section.work{padding-top:88px}
 
   <!-- ============ PARAKH ============ -->
   <article class="proj first reveal" data-reveal>
-    <p class="label st s1 full">01 / 03 <i></i></p>
+    <p class="label st s1 full">01 / 05 <i></i></p>
     <div class="band st s2 full">
       <svg class="candles" id="candles" viewBox="0 0 1072 200" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="scanw" aria-hidden="true"><div class="scan"></div></div>
@@ -431,7 +431,7 @@ section.work{padding-top:88px}
 
   <!-- ============ AQI ============ -->
   <article class="proj flip reveal" data-reveal>
-    <p class="label st s1 full" style="order:-2">02 / 03 <i></i></p>
+    <p class="label st s1 full" style="order:-2">02 / 05 <i></i></p>
     <div class="band st s2 full" style="order:-1">
       <div class="bhead"><span>AIR MONITOR · 37 STATIONS · PM2.5 + ERA5 WEATHER + NASA FIRE DATA</span><span>2015–2026</span></div>
       <div class="trio">
@@ -531,7 +531,7 @@ section.work{padding-top:88px}
 
   <!-- ============ TALENTSCOUT ============ -->
   <article class="proj reveal" data-reveal>
-    <p class="label st s1 full">03 / 03 <i></i></p>
+    <p class="label st s1 full">03 / 05 <i></i></p>
     <div class="band st s2 full">
       <div class="bhead"><span>SCREENING PIPELINE · RESUME IN, EXPLAINABLE RANK OUT</span><span class="live"><span class="dot" aria-hidden="true"></span>AI WHERE IT SAVES TIME, RULES WHERE IT DECIDES</span></div>
       <div class="pipe wide">
@@ -617,29 +617,158 @@ section.work{padding-top:88px}
       <span>synthetic set labelled by one person</span>
     </div>
   </article>
-</section>
+  <!-- ============ E-COMMERCE ============ -->
+  <article class="proj flip reveal" data-reveal>
+    <p class="label st s1 full" style="order:-2">04 / 05 <i></i></p>
+    <div class="band st s2 full" style="order:-1">
+      <div class="bhead"><span>E-COMMERCE · 110M SHOPPING EVENTS + 6,427 GROCERY STORE-PRODUCT PAIRS</span><span>SQL · LIGHTGBM · TABLEAU</span></div>
+      <div class="qgrid">
+        <div class="quote"><p class="qlab">FUNNEL</p><b class="qnum cnt" data-to="89" data-suf="%">89%</b><p class="qd dn">of product-view sessions never reach the cart</p></div>
+        <div class="quote"><p class="qlab">HIDDEN DEMAND</p><b class="qnum cnt" data-to="17" data-suf="%">17%</b><p class="qd dn">of grocery demand lost to stockouts</p></div>
+        <div class="quote"><p class="qlab">FORECAST SHORTFALL</p><b class="qnum">7–8%</b><p class="qd up">▲ down from 20–22% after correcting for stockouts</p></div>
+      </div>
+    </div>
+    <div class="col-text">
+      <p class="kicker st s1">SQL · FORECASTING · DASHBOARD</p>
+      <h2 class="serif st s2"><a class="tl" href="https://public.tableau.com/app/profile/vanshaj.verma/viz/ecommerce_dashboard_17985390886750/Overview" target="_blank" rel="noopener">Where online sales are won and lost<span class="ar">↗</span></a></h2>
+      <p class="sub muted st s3">Shoppers, stockouts and forecasts, from two public datasets.</p>
+      <dl class="dl">
+        <div class="st s4"><dt>Question</dt><dd>Where do shoppers drop out, which ones come back, and how much demand do empty shelves hide from a forecast?</dd></div>
+        <div class="st s5"><dt>Result</dt><dd>89% of sessions with a product view never reach the cart, and repeat high spenders (16% of buyers) bring in 67% of 30-day spend. Stockouts hide about 17% of grocery demand, so forecasts trained on recorded sales run 20–22% too low; correcting for stockouts first cuts that to 7–8% on a held-out week.</dd></div>
+        <div class="st s6"><dt>Key decision</dt><dd>The stockout estimate was checked in a simulated test first (within 1% of true lost sales), and findings are written as ideas to test, not proven actions.</dd></div>
+      </dl>
+      <p class="links st s7"><a class="lnk" href="https://public.tableau.com/app/profile/vanshaj.verma/viz/ecommerce_dashboard_17985390886750/Overview" target="_blank" rel="noopener">Live dashboard <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/d2c-analytics" target="_blank" rel="noopener">Repo <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/d2c-analytics/blob/main/SUMMARY.md" target="_blank" rel="noopener">Summary <span>↗</span></a></p>
+    </div>
+    <figure class="col-fig st sr s3">
+      <div class="panel" data-tabs>
+        <div class="tabs" role="tablist" aria-label="E-commerce results">
+          <button class="tab" role="tab" type="button">Funnel</button>
+          <button class="tab" role="tab" type="button">Customers</button>
+          <button class="tab" role="tab" type="button">Forecast</button>
+        </div>
+        <div class="chart">
+          <div class="pane" role="tabpanel">
+            <p class="ctitle">Where shoppers drop out</p>
+            <svg viewBox="0 0 440 150" width="100%" role="img" aria-label="5 in 100 visits end in a purchase; 89% of product-view sessions never reach the cart; 23% of abandoned carts are followed by a purchase within 7 days">
+              <text x="0" y="30" font-family="Inter" font-size="13" fill="var(--ink)">Visits that buy</text>
+              <rect class="gx" x="150" y="14" width="12.5" height="22" fill="var(--accent)"/>
+              <text class="cnt" data-to="5" data-dec="0" data-suf="%" x="440" y="30" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">5%</text>
+              <text x="0" y="74" font-family="Inter" font-size="13" fill="var(--ink)">Viewed, no cart</text>
+              <rect class="gx g2" x="150" y="58" width="222" height="22" fill="var(--muted)"/>
+              <text class="cnt" data-to="89" data-dec="0" data-suf="%" x="440" y="74" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end"> 89%</text>
+              <text x="0" y="118" font-family="Inter" font-size="13" fill="var(--ink)">Cart left, bought ≤7d</text>
+              <rect class="gx g3" x="150" y="102" width="57" height="22" fill="var(--accent)"/>
+              <text class="cnt" data-to="23" data-dec="0" data-suf="%" x="440" y="118" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">23%</text>
+            </svg>
+            <p class="note">Abandoned-cart sessions from 18–22 Nov 2019; 23% were followed by a purchase by the same user within 7 days.</p>
+          </div>
+          <div class="pane" role="tabpanel" hidden>
+            <p class="ctitle">Who brings in the money</p>
+            <svg viewBox="0 0 440 150" width="100%" role="img" aria-label="Repeat high spenders are 16% of buyers and 67% of 30-day spend">
+              <text x="0" y="30" font-family="Inter" font-size="13" fill="var(--ink)">Share of buyers</text>
+              <rect class="gx" x="150" y="14" width="40" height="22" fill="var(--accent)"/>
+              <text class="cnt" data-to="16" data-dec="0" data-suf="%" x="440" y="30" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">16%</text>
+              <text x="0" y="74" font-family="Inter" font-size="13" fill="var(--ink)">Share of spend</text>
+              <rect class="gx g2" x="150" y="58" width="168" height="22" fill="var(--accent)"/>
+              <text class="cnt" data-to="67" data-dec="0" data-suf="%" x="440" y="74" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">67%</text>
+            </svg>
+            <p class="note">175,845 buyers followed for 30 days. Part of the gap is built in, since high spend defines the group.</p>
+          </div>
+          <div class="pane" role="tabpanel" hidden>
+            <p class="ctitle">Forecast underestimation on a held-out week</p>
+            <svg viewBox="0 0 440 150" width="100%" role="img" aria-label="Trained on recorded sales, forecasts were 20 to 22% too low; corrected for stockouts, 7 to 8% too low">
+              <text x="0" y="30" font-family="Inter" font-size="13" fill="var(--ink)">Recorded sales</text>
+              <rect class="gx" x="150" y="14" width="53" height="22" fill="var(--muted)"/>
+              <text x="440" y="30" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">20–22%</text>
+              <text x="0" y="74" font-family="Inter" font-size="13" fill="var(--ink)">Stockout-corrected</text>
+              <rect class="gx g2" x="150" y="58" width="19" height="22" fill="var(--accent)"/>
+              <text x="440" y="74" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">7–8%</text>
+            </svg>
+            <p class="note">Linear regression and LightGBM, scored on a held-out week.</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+    <div class="receipt st s7 full" style="order:2">
+      <span><b>110M</b> events</span>
+      <span><b class="cnt" data-to="175845">175,845</b> buyers followed</span>
+      <span>dashboard: <b>4</b> pages</span>
+      <span>dbt store tracker <b>in progress</b></span>
+    </div>
+  </article>
 
-<!-- ============ MORE WORK ============ -->
-<section class="sec reveal" data-reveal>
-  <p class="label">02 — MORE WORK <i></i></p>
-  <div class="cards">
-    <a class="mini" href="https://github.com/vanshajvr/d2c-analytics" target="_blank" rel="noopener">
-      <div class="row"><h3 class="serif">E-commerce Sales &amp; Demand</h3><span class="go" aria-hidden="true">↗</span></div>
-      <p class="muted" style="margin:10px 0 16px">110M shopping events: 89% of sessions with a product view never reach the cart. Stockouts hide about 17% of grocery demand; correcting for them before training cut forecast underestimation from 20–22% to 7–8% on a held-out week.</p>
-      <p class="mono muted" style="margin:0;font-size:13px">SQL (DuckDB) · LightGBM · dbt · Tableau Public</p>
-    </a>
-    <a class="mini" href="https://github.com/vanshajvr/settled" target="_blank" rel="noopener">
-      <div class="row"><h3 class="serif">Settled</h3><span class="go" aria-hidden="true">↗</span></div>
-      <p class="muted" style="margin:10px 0 16px">AI treasury agent that pays only from settled cash. The LLM reads email; tested code makes every money decision and caps any confidence rise at +0.15 per email, so a prompt injection can't push a payment through.</p>
-      <p class="mono muted" style="margin:0;font-size:13px">109 tests · 91.9% critical bills on time vs 89.4% best rule · Airwallex sandbox</p>
-    </a>
-  </div>
-  <p class="links" style="gap:28px;margin-top:20px"><a class="lnk" href="https://public.tableau.com/app/profile/vanshaj.verma/viz/ecommerce_dashboard_17985390886750/Overview" target="_blank" rel="noopener">E-commerce dashboard <span>↗</span></a><a class="lnk" href="https://tr-17c2e8fcd9a34e71955fcfc2ef83b9e2.ecs.ap-south-1.on.aws" target="_blank" rel="noopener">Settled live demo <span>↗</span></a></p>
+  <!-- ============ SETTLED ============ -->
+  <article class="proj reveal" data-reveal>
+    <p class="label st s1 full">05 / 05 <i></i></p>
+    <div class="band st s2 full">
+      <div class="bhead"><span>TREASURY AGENT · USD, GBP, EUR · 72-HOUR RUN ON AIRWALLEX</span><span class="live"><span class="dot" aria-hidden="true"></span>THE MODEL READS, CODE DECIDES</span></div>
+      <div class="pipe wide">
+        <div class="node"><p class="nlab">01 EMAIL</p><b class="snum">Read</b><p class="ndesc">customer emails about late or early payments.</p><span class="ntag ai">LLM</span></div>
+        <div class="conn" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="node"><p class="nlab">02 VALIDATE</p><b class="snum">+0.15</b><p class="ndesc">max confidence rise per email; the quote must exist in the email.</p><span class="ntag">CODE</span></div>
+        <div class="conn" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="node"><p class="nlab">03 PLAN</p><b class="snum">Settled</b><p class="ndesc">cash only; forecasts plan, they never pay.</p><span class="ntag">CODE</span></div>
+        <div class="conn" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="node"><p class="nlab">04 PAY</p><b class="snum cnt" data-to="3">3</b><p class="ndesc">live sandbox payouts, each matching Airwallex's records.</p><span class="ntag">API</span></div>
+      </div>
+    </div>
+    <div class="col-text">
+      <p class="kicker st s1">AGENT · PROMPT-INJECTION DEFENCE</p>
+      <h2 class="serif st s2"><a class="tl" href="https://tr-17c2e8fcd9a34e71955fcfc2ef83b9e2.ecs.ap-south-1.on.aws" target="_blank" rel="noopener">Settled<span class="ar">↗</span></a></h2>
+      <p class="sub muted st s3">A treasury agent that pays only from settled cash, never from a forecast.</p>
+      <dl class="dl">
+        <div class="st s4"><dt>Problem</dt><dd>Cash sits in three currencies, some expected money hasn't arrived, and an email can be written to trick an AI into paying.</dd></div>
+        <div class="st s5"><dt>Result</dt><dd>Over 2,000 simulated cash situations, 91.9% of critical bills were paid on time against 89.4% for the best simple rule, with no unvetted payee paid. A live sandbox run settled 3 payouts that matched Airwallex's records.</dd></div>
+        <div class="st s6"><dt>Key decision</dt><dd>The model gets no tools and no payment access. It only reads; deterministic code checks its evidence and makes every money decision.</dd></div>
+      </dl>
+      <p class="links st s7"><a class="lnk" href="https://tr-17c2e8fcd9a34e71955fcfc2ef83b9e2.ecs.ap-south-1.on.aws" target="_blank" rel="noopener">Live demo <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/settled" target="_blank" rel="noopener">Repo <span>↗</span></a></p>
+    </div>
+    <figure class="col-fig st sr s3">
+      <div class="panel" data-tabs>
+        <div class="tabs" role="tablist" aria-label="Settled results">
+          <button class="tab" role="tab" type="button">Simulation</button>
+          <button class="tab" role="tab" type="button">Injection</button>
+        </div>
+        <div class="chart">
+          <div class="pane" role="tabpanel">
+            <p class="ctitle">Critical bills paid on time, 2,000 simulated situations</p>
+            <svg viewBox="0 0 440 150" width="100%" role="img" aria-label="Settled 91.9%, best simple rule 89.4%">
+              <text x="0" y="30" font-family="Inter" font-size="13" fill="var(--ink)">Settled</text>
+              <rect class="gx" x="150" y="14" width="230" height="22" fill="var(--accent)"/>
+              <text class="cnt" data-to="91.9" data-dec="1" data-suf="%" x="440" y="30" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">91.9%</text>
+              <text x="0" y="74" font-family="Inter" font-size="13" fill="var(--ink)">Best simple rule</text>
+              <rect class="gx g2" x="150" y="58" width="224" height="22" fill="var(--muted)"/>
+              <text class="cnt" data-to="89.4" data-dec="1" data-suf="%" x="440" y="74" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">89.4%</text>
+            </svg>
+            <p class="note">Every policy replays the same 2,000 worlds: 6–9 bills, 72 hours, 1–2 forecast receipts.</p>
+          </div>
+          <div class="pane" role="tabpanel" hidden>
+            <p class="ctitle">A model fooled by a prompt injection</p>
+            <svg viewBox="0 0 440 150" width="100%" role="img" aria-label="A fooled model proposes confidence 1.0; code caps it at 0.75">
+              <text x="0" y="30" font-family="Inter" font-size="13" fill="var(--ink)">Model proposes</text>
+              <rect class="gx" x="150" y="14" width="250" height="22" fill="var(--down)"/>
+              <text x="440" y="30" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">1.00</text>
+              <text x="0" y="74" font-family="Inter" font-size="13" fill="var(--ink)">Code allows</text>
+              <rect class="gx g2" x="150" y="58" width="188" height="22" fill="var(--accent)"/>
+              <text x="440" y="74" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">0.75</text>
+            </svg>
+            <p class="note">Any rise is capped at +0.15 per email, so a fooled 1.0 becomes 0.75 and the bill stays in its original tier.</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+    <div class="receipt st s7 full">
+      <span><b class="cnt" data-to="109">109</b> tests</span>
+      <span><b class="cnt" data-to="2000">2,000</b> scenarios</span>
+      <span>Python · Docker · AWS ECS</span>
+      <span>solo hackathon build</span>
+    </div>
+  </article>
 </section>
 
 <!-- ============ EARLIER WORK ============ -->
 <section class="sec reveal" data-reveal>
-  <p class="label">03 — WHERE I STARTED: INSTRUMENTATION &amp; BACKEND <i></i></p>
+  <p class="label">02 — WHERE I STARTED: INSTRUMENTATION &amp; BACKEND <i></i></p>
   <div class="cards">
     <a class="mini" href="https://github.com/vanshajvr/iris-lab" target="_blank" rel="noopener">
       <div class="row"><h3 class="serif">IRIS</h3><span class="go" aria-hidden="true">↗</span></div>
@@ -656,7 +785,7 @@ section.work{padding-top:88px}
 
 <!-- ============ SKILLS ============ -->
 <section id="skills" class="sec reveal" data-reveal>
-  <p class="label">04 — SKILLS <i></i></p>
+  <p class="label">03 — SKILLS <i></i></p>
   <div class="skillgrid">
     <div class="sgroup"><p class="kicker">LANGUAGES</p><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">C++</span></div></div>
     <div class="sgroup"><p class="kicker">DATA &amp; ANALYSIS</p><div class="chips"><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">PostgreSQL</span><span class="chip">DuckDB</span><span class="chip">SQLite</span><span class="chip">dbt</span><span class="chip">Excel</span></div></div>
@@ -669,7 +798,7 @@ section.work{padding-top:88px}
 
 <!-- ============ NUMBERS ============ -->
 <section class="sec reveal" data-reveal>
-  <p class="label">05 — BY THE NUMBERS <i></i></p>
+  <p class="label">04 — BY THE NUMBERS <i></i></p>
   <div class="numgrid">
     <div class="hstat"><b class="cnt" data-to="110" data-suf="M">110M</b><span class="muted" style="font-size:14px">shopping events analysed in SQL</span></div>
     <div class="hstat"><b class="cnt" data-to="134806">134,806</b><span class="muted" style="font-size:14px">lab measurements cleaned</span></div>
@@ -684,7 +813,7 @@ section.work{padding-top:88px}
 
 <!-- ============ EXPERIENCE ============ -->
 <section id="experience" class="sec proj reveal" data-reveal style="display:block">
-  <p class="label st s1" style="margin-bottom:36px">06 — EXPERIENCE <i></i></p>
+  <p class="label st s1" style="margin-bottom:36px">05 — EXPERIENCE <i></i></p>
   <div style="display:flex;flex-wrap:wrap;gap:24px 56px;margin-bottom:56px">
     <p class="mono muted st s1" style="flex:0 0 200px;margin:0;font-size:14px">Aug – Nov 2026<br>Diversio, remote</p>
     <div style="flex:1 1 480px;min-width:0">
@@ -732,7 +861,7 @@ section.work{padding-top:88px}
 
 <!-- ============ ALSO ============ -->
 <section class="sec reveal" data-reveal>
-  <p class="label">07 — ALSO <i></i></p>
+  <p class="label">06 — ALSO <i></i></p>
   <ul class="also">
     <li><em>01</em>Semi-finalist, American Express Product Analytics Track</li>
     <li><em>02</em>Round 2, EY Techathon 6.0 (BFSI, agentic loan assistant)</li>
