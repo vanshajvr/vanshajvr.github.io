@@ -383,7 +383,7 @@ a.chip{text-decoration:none;cursor:pointer}
   <div class="proofs" aria-label="Key results with sources">
     <a href="#x-diversio"><b>19.7% → 0%</b><span>silent typos caught, Diversio</span></a>
     <a href="work/parakh/"><b>52.1% / 48.6%</b><span>research vs holdout, Parakh</span></a>
-    <a href="https://github.com/vanshajvr/aqi-sql/blob/main/FINDINGS.md" target="_blank" rel="noopener"><b>2.1×</b><span>PM2.5 beyond weather, Delhi ↗</span></a>
+    <a href="work/delhi-air/"><b>2.1×</b><span>PM2.5 beyond weather, Delhi</span></a>
     <a href="https://github.com/vanshajvr/settled" target="_blank" rel="noopener"><b>91.9%</b><span>critical bills on time, Settled ↗</span></a>
   </div>
 </div>
@@ -517,13 +517,14 @@ a.chip{text-decoration:none;cursor:pointer}
       <p class="sub muted st s3">Government monitoring data joined to weather and satellite fire data.</p>
       <dl class="dl">
         <div class="st s4"><dt>Question</dt><dd>How much of Delhi's winter smog is weather, how much is crop burning, and can a simple rule warn before a bad-air day?</dd></div>
-        <div class="st s5"><dt>Result</dt><dd>Winter smog is mostly shallow winter air. Crop burning adds up to 2.1× beyond what the weather predicts. One early-warning rule caught 69% of first bad days on years it was never tuned on.</dd></div>
+        <div class="st s5"><dt>Result</dt><dd>Winter smog is mostly shallow winter air. Early November, when crop burning peaks and Diwali often falls, runs at 2.1× what the weather predicts. An early-warning rule caught 69% of first bad days in 2018–20, then failed its test on later years.</dd></div>
         <div class="st s6"><dt>Key decision</dt><dd>Test plans pre-registered before running the numbers, and failures reported in the same table as passes.</dd></div>
       </dl>
-      <p class="links st s7"><a class="lnk" href="https://aqi-sql.onrender.com/" target="_blank" rel="noopener">Live dashboard <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/aqi-sql" target="_blank" rel="noopener">Repo <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/aqi-sql/blob/main/FINDINGS.md" target="_blank" rel="noopener">Findings memo <span>↗</span></a></p>
+      <p class="links st s7"><a class="lnk" href="work/delhi-air/">Read the case study</a><a class="lnk" href="https://aqi-sql.onrender.com/" target="_blank" rel="noopener">Live dashboard <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/aqi-sql" target="_blank" rel="noopener">Repo <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/aqi-sql/blob/main/FINDINGS.md" target="_blank" rel="noopener">Findings memo <span>↗</span></a></p>
       <p class="wake st s7">Free hosting: the first load can take up to a minute.</p>
     </div>
     <figure class="col-fig st sl s3">
+      <a class="shot" href="work/delhi-air/"><img src="work/delhi-air/tableau-dashboard.png" width="1399" height="1226" loading="lazy" alt="Tableau dashboard of Delhi's air, 2015 to 2026. Opens the case study."></a>
       <div class="panel" data-tabs>
         <div class="tabs" role="tablist" aria-label="Air quality findings">
           <button class="tab" role="tab" type="button">Seasons</button>

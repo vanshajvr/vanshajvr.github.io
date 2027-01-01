@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delhi air case study – Vanshaj Verma</title>
+<meta name="description" content="More than a decade of Delhi air-quality data, in SQL: how much of the winter smog is weather, how much is crop burning, and whether a simple rule can warn a day ahead.">
+<meta property="og:title" content="Delhi air case study – Vanshaj Verma">
+<meta property="og:description" content="Most of Delhi's winter smog is trapped by the weather. Warning people about it was harder.">
+<meta property="og:image" content="https://vanshajvr.github.io/work/delhi-air/tableau-dashboard.png">
+<meta property="og:url" content="https://vanshajvr.github.io/work/delhi-air/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://vanshajvr.github.io/work/delhi-air/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F766E'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' fill='white' text-anchor='middle'%3Evv%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../case.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a href="/#p-aqi">← All work</a>
+  <div><a href="/resume.pdf">Resume</a><a href="/#contact">Contact</a><button class="theme" type="button" aria-label="Toggle dark mode">◐</button></div>
+</div></nav>
+
+<main class="wrap">
+  <header class="head">
+    <p class="kicker">Delhi air · case study</p>
+    <h1>Most of Delhi's winter smog is trapped by the weather. Warning people about it was harder.</h1>
+    <p class="lede">Every November the same suspects get blamed: crop fires, traffic, crackers, the cold. I used more than a decade of government monitoring data to measure how much some of them matter, then built a next-day warning and tested it on years it had never seen.</p>
+    <p class="links"><a href="https://aqi-sql.onrender.com/" target="_blank" rel="noopener">Open the live site</a><a href="https://public.tableau.com/app/profile/vanshaj.verma/viz/DelhiAirQuality_17982814420790/Dashboard" target="_blank" rel="noopener">Tableau dashboard</a><a href="https://github.com/vanshajvr/aqi-sql" target="_blank" rel="noopener">Code</a><a href="https://github.com/vanshajvr/aqi-sql/blob/main/FINDINGS.md" target="_blank" rel="noopener">Full findings</a></p>
+    <p class="small">The live site is on free hosting, so the first load can take up to a minute.</p>
+  </header>
+
+  <dl class="facts">
+    <div><dt>Data</dt><dd>About 120,000 daily readings from 37 stations, 2015–2026, with weather and satellite fire counts</dd></div>
+    <div><dt>Built with</dt><dd>SQL (SQLite), Python, FastAPI, Plotly, Tableau, Docker</dd></div>
+    <div><dt>Status</dt><dd>Live, with a daily "bad air tomorrow?" check</dd></div>
+  </dl>
+
+  <figure>
+    <img src="tableau-dashboard.png" width="1399" height="1226" alt="Tableau dashboard of Delhi's air, 2015 to 2026. Early November runs at 2.1 times what the weather predicts. The alert warned before 34 of 49 first bad days in 2018–20, but only 4 of 10 in 2025–26.">
+    <figcaption>The Tableau dashboard. Bottom left: pollution compared with what the weather predicts, by half-month. Bottom right: how the alert did in later years.</figcaption>
+  </figure>
+
+  <section class="text">
+    <h2>The question</h2>
+    <p>On 88% of December days, Delhi's PM2.5 (the fine particles that matter most for health) is "Very Poor" or worse. From March to September it's 4%. I wanted to know how much of that gap is weather, how much is crop burning, and whether a simple rule could warn people the evening before.</p>
+  </section>
+
+  <section class="text">
+    <h2>Separating weather from smoke</h2>
+    <p>In winter, the layer of air that pollution can spread into gets shallow: about 275 metres deep in December and January, against 875 in May. The same emissions end up in about a third of the air.</p>
+    <p>To measure the effect, I compared each day with other days that had a similar air depth and wind. In SQL, that gives every day an expected pollution level for its weather. Anything above it needs another explanation.</p>
+    <ul>
+      <li><strong>December is only 8–18% above its expected level.</strong> The smog is still pollution people make, but the weather explains most of why it builds up then.</li>
+      <li><strong>Late October is 1.5 times its expected level, and early November 2.1 times.</strong> This is the one stretch weather can't explain. It overlaps with crop burning in Punjab and Haryana, and with Diwali.</li>
+    </ul>
+    <p>Overlap isn't proof, so I looked for the smoke. I left out the weeks around Diwali and compared days after heavy and light burning within the same season. After the heaviest burning, with wind from Punjab, pollution ran at 2.3 times its expected level. In other winds, the rise from light to heavy burning was about a third as large.</p>
+  </section>
+
+  <section class="text">
+    <h2>Building the warning</h2>
+    <p>The obvious rule is "today was bad, so tomorrow will be too". It gets 79% of its alerts right, and it's nearly useless: it never warns before the <em>first</em> bad day of a spell, which is when a warning can change someone's plans.</p>
+    <p>So I judged rules on the share of first bad days they caught, with a limit of four false alerts a month. I fixed the candidates in advance, chose one on 2015–17 and scored it on 2018–20. The winner fires when today is already polluted and tomorrow's air will be shallow and dry. It caught 34 of 49 first bad days, or 69%.</p>
+  </section>
+
+  <section class="text">
+    <h2>Then it failed</h2>
+    <p>Before scoring the rule on any data after 2020, I wrote down what would count as a pass. In each of two later periods it had to catch at least half of first bad days, stay within the false-alert limit, and beat both the calendar and "same as today" rules.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Period</th><th scope="col">First bad days caught</th><th scope="col">Calendar rule</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><td>Jul 2020 – Oct 2022</td><td>16 of 25 (64%)</td><td>40%</td><td>Pass</td></tr>
+        <tr class="pick"><td>Feb 2025 – Oct 2026</td><td>4 of 10 (40%)</td><td>50%</td><td>Fail</td></tr>
+        <tr><td>Nov 2022 – Jan 2025, added later</td><td>22 of 27 (81%)</td><td>56%</td><td>Pass</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">The calendar rule warns every day from November to January.</p>
+    <p>It needed both original periods and got one, so <strong>the test failed</strong>. The third period came from government records I found afterwards. I scored it with the same pass marks, and it doesn't change the verdict.</p>
+    <p>The failure rests on ten first bad days, so it's weak evidence either way. A simpler rule did better in 2025–26, but picking it after seeing the results would be the overfitting the test was there to prevent. It's an idea to test next winter.</p>
+  </section>
+
+  <figure>
+    <img src="live-alert.png" width="1216" height="400" loading="lazy" alt="The live alert reads: Bad air likely tomorrow. City average 111, above 90. Tomorrow's mixing height 161 metres, below 550. Rain 0 millimetres, below 1.">
+    <figcaption>The rule running live on 1 January 2027. It shows which conditions were met and how old its readings are; here, the latest were from 30 December.</figcaption>
+  </figure>
+
+  <section class="text">
+    <h2>What surprised me</h2>
+    <p>Satellites counted 50,000 to 87,000 crop fires a season in 2018–21, and 8,108 in 2025. Delhi's air in the burning weeks showed no clear improvement once I accounted for weather. Some burning may have moved to hours the satellites miss, or other sources may be filling the gap. My data can't settle which.</p>
+    <p>Either way, fire counts alone make the problem look more solved than the air does. Across eight winters, weather-adjusted pollution shows no clear trend.</p>
+  </section>
+
+  <section class="text">
+    <h2>What the data got wrong</h2>
+    <ul>
+      <li><strong>A copied sensor.</strong> One station's PM10 repeated its PM2.5 on 95% of days. I caught it because the two averages were identical, and excluded its PM10.</li>
+      <li><strong>Readings ten times too high.</strong> Three stations reported impossible carbon monoxide levels in early 2015. A rule now blanks station-months like these.</li>
+      <li><strong>A missing clean month.</strong> My first version made winter 2021–22 look as bad as 2018–19, because the source had almost no data for February, its cleanest month. Fuller records brought the average down from 179 to 158 µg/m³.</li>
+    </ul>
+  </section>
+
+  <section class="text">
+    <h2>Limits and what's next</h2>
+    <ul>
+      <li>The historical tests used the next day's actual weather as a perfect forecast. With real forecasts, the alert would score somewhat lower. The live site now records its daily calls so that can be measured.</li>
+      <li>Weather comes from one point over central Delhi, and the comparison uses only air depth and wind. The ratios are best compared with each other, not read as exact.</li>
+      <li>Only 8 stations reported in 2015–16, so I make no claim about the trend since 2015.</li>
+    </ul>
+  </section>
+
+  <footer class="foot"><a href="/#p-talentscout">Next project: TalentScout</a></footer>
+</main>
+<script>
+document.querySelector('.theme').addEventListener('click',function(){
+  var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+  r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}
+});
+</script>
+</body>
+</html>
