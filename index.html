@@ -321,6 +321,8 @@ a.chip{text-decoration:none;cursor:pointer}
 .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 26px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.02em;color:var(--muted)}
 .byline strong{font-family:Inter,sans-serif;font-weight:600;font-size:17px;letter-spacing:0;color:var(--ink)}
 .byline .sep{color:var(--rule)}
+.byline{align-items:center}.byline .face{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--rule);margin-right:6px;flex:none}
+@media (max-width:520px){.byline .face{width:52px;height:52px}}
 @media (max-width:520px){.byline .s2{display:none}.byline span:last-child{flex-basis:100%}}
 </style>
 </head>
@@ -348,7 +350,7 @@ a.chip{text-decoration:none;cursor:pointer}
 <div class="wrap" id="top">
   <!-- HERO -->
   <header class="hero" id="hero">
-    <p class="byline fade lab"><strong>Vanshaj Verma</strong><span class="sep">·</span><span>NSUT '27</span><span class="sep s2">·</span><span>Instrumentation &amp; Control</span></p>
+    <p class="byline fade lab"><img class="face" src="me.jpg" width="64" height="64" alt="Vanshaj Verma" decoding="async"><strong>Vanshaj Verma</strong><span class="sep">·</span><span>NSUT '27</span><span class="sep s2">·</span><span>Instrumentation &amp; Control</span></p>
     <h1 class="serif" aria-label="I build things that show their receipts.">
       <span class="tline" data-line aria-hidden="true">I build things</span>
       <span class="tline" data-line aria-hidden="true">that show their</span>
