@@ -614,10 +614,11 @@ a.chip{text-decoration:none;cursor:pointer}
         <div class="st s5"><dt>Result</dt><dd>LLMs extract resumes and grade written answers; fit scores and rankings are rule-based and explainable ("Meets 4/5 must-haves, missing Kubernetes"). Every AI step is measured by an eval harness.</dd></div>
         <div class="st s6"><dt>Key decision</dt><dd>Hallucinations counted separately from misses, and a language-bias gap measured and documented rather than hidden.</dd></div>
       </dl>
-      <p class="links st s7"><a class="lnk" href="https://talentscout-n2bb.onrender.com/" target="_blank" rel="noopener">Live app <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/TalentScout" target="_blank" rel="noopener">Repo <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/TalentScout/blob/main/evals/README.md" target="_blank" rel="noopener">Eval report <span>↗</span></a></p>
+      <p class="links st s7"><a class="lnk" href="work/talentscout/">Read the case study</a><a class="lnk" href="https://talentscout-n2bb.onrender.com/" target="_blank" rel="noopener">Live app <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/TalentScout" target="_blank" rel="noopener">Repo <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/TalentScout/blob/main/evals/README.md" target="_blank" rel="noopener">Eval report <span>↗</span></a></p>
       <p class="wake st s7">Free hosting: the first load can take up to a minute.</p>
     </div>
     <figure class="col-fig st sr s3">
+      <a class="shot" href="work/talentscout/"><img src="work/talentscout/shortlist.png" width="1950" height="738" loading="lazy" alt="TalentScout's ranked shortlist with sample candidates. Opens the case study."></a>
       <div class="panel" data-tabs>
         <div class="tabs" role="tablist" aria-label="TalentScout results">
           <button class="tab" role="tab" type="button">Eval results</button>
@@ -635,7 +636,7 @@ a.chip{text-decoration:none;cursor:pointer}
             </div>
           </div>
           <div class="pane" role="tabpanel" hidden>
-            <p class="ctitle">Same answer, fluent vs non-native English: score gap (1–5 scale)</p>
+            <p class="ctitle">Same answer, fluent vs non-native English: score gap, medium-answer pair (1–5 scale)</p>
             <svg viewBox="0 0 440 130" width="100%" role="img" aria-label="Score gap was about 1 point before prompt fixes and 0.33 to 0.67 points after">
               <text x="0" y="30" font-family="Inter" font-size="13" fill="var(--ink)">Before prompt fixes</text>
               <rect class="gx" x="150" y="14" width="200" height="22" fill="var(--muted)"/>
@@ -646,7 +647,7 @@ a.chip{text-decoration:none;cursor:pointer}
               <line x1="150" y1="4" x2="150" y2="100" stroke="var(--ink)" stroke-dasharray="3 3"/>
               <text x="150" y="120" font-family="JetBrains Mono" font-size="12" fill="var(--muted)" text-anchor="middle">0 = no bias</text>
             </svg>
-            <p class="note">The remaining gap is documented, which is why recruiters can override any grade.</p>
+            <p class="note">A partial fix: the other test pair went from 0.33 to between 0 and 0.67. Recruiters can override any grade.</p>
           </div>
           <div class="pane" role="tabpanel" hidden>
             <p class="ctitle">How a rank is built: plain, tested rules</p>
@@ -673,7 +674,7 @@ a.chip{text-decoration:none;cursor:pointer}
     </figure>
     <div class="receipt st s7 full">
       <span>multi-tenant, <b>2</b> staff roles</span>
-      <span>bias gap <b>~1.0 → 0.33–0.67</b> pts</span>
+      <span>worst bias gap <b>1.0 → 0.67</b> pts, 2 test pairs</span>
       <span>FastAPI · Postgres · Docker</span>
       <span>40 real postings: <b>86–88%</b> F1, <b>1.6–2.3%</b> hallucinated</span>
       <span>synthetic set labelled by one person</span>
