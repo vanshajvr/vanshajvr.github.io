@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vanshaj Verma</title>
+<title>Vanshaj Verma – Data &amp; AI Products</title>
 <meta name="description" content="Vanshaj Verma: data, product and AI projects that show their work. Parakh, Delhi air-quality analysis, TalentScout, and Python data pipelines from CSIR-NPL.">
 <meta property="og:title" content="Vanshaj Verma">
 <meta property="og:description" content="I build data products that show their work. Five projects, each with a public repo.">
@@ -318,6 +318,10 @@ a.chip{text-decoration:none;cursor:pointer}
 /* small-screen nav */
 @media (max-width:600px){.nav .wrap{gap:10px}.navlinks{width:100%;justify-content:space-between;gap:8px;font-size:14px}}
 
+.open{margin:20px 0 0;font-weight:500}
+.shot{display:block;margin:0 0 24px}.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);transition:border-color .3s ease}.shot:hover img{border-color:var(--accent)}
+.wake{margin:10px 0 0;font-size:14px;color:var(--muted)}
+
 /* byline */
 .byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 26px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.02em;color:var(--muted)}
 .byline strong{font-family:Inter,sans-serif;font-weight:600;font-size:17px;letter-spacing:0;color:var(--ink)}
@@ -359,6 +363,7 @@ a.chip{text-decoration:none;cursor:pointer}
       <span class="tline" aria-hidden="true">that show their <span class="rcpt">work.</span></span>
     </h1>
     <p class="intro muted fade f1">At CSIR-NPL, India's national metrology lab, every number came with an uncertainty. I bring that habit to every project: test the claim before shipping it, and publish the result even when it's a null.</p>
+    <p class="open fade f2">Open to data, product and AI roles: internships and full-time, 2027.</p>
     <div class="ctas fade f2" id="resumes">
       <a href="resume.pdf" class="btn" target="_blank" rel="noopener">Resume <span class="arr">↓</span></a>
       <a href="https://github.com/vanshajvr" class="btn ghost" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
@@ -377,7 +382,7 @@ a.chip{text-decoration:none;cursor:pointer}
 <div class="wrap">
   <div class="proofs" aria-label="Key results with sources">
     <a href="#x-diversio"><b>19.7% → 0%</b><span>silent typos caught, Diversio</span></a>
-    <a href="https://github.com/vanshajvr/parakh" target="_blank" rel="noopener"><b>52.1% / 48.8%</b><span>research vs holdout, Parakh ↗</span></a>
+    <a href="work/parakh/"><b>52.1% / 48.6%</b><span>research vs holdout, Parakh</span></a>
     <a href="https://github.com/vanshajvr/aqi-sql/blob/main/FINDINGS.md" target="_blank" rel="noopener"><b>2.1×</b><span>PM2.5 beyond weather, Delhi ↗</span></a>
     <a href="https://github.com/vanshajvr/settled" target="_blank" rel="noopener"><b>91.9%</b><span>critical bills on time, Settled ↗</span></a>
   </div>
@@ -403,22 +408,23 @@ a.chip{text-decoration:none;cursor:pointer}
       <div class="bhead"><span>PARAKH · 20 NIFTY 50 STOCKS · 5-DAY CALLS VS THE INDEX</span><span class="live"><span class="dot" aria-hidden="true"></span>LIVE LEDGER SINCE OCT 2026</span></div>
       <div class="qgrid">
         <div class="quote"><p class="qlab">RESEARCH · 2019–24</p><b class="qnum cnt" data-to="52.1" data-dec="1" data-suf="%">52.1%</b><p class="qd up">▲ 2.1 pts above a coin flip</p></div>
-        <div class="quote"><p class="qlab">HOLDOUT · 2025–26</p><b class="qnum cnt" data-to="48.8" data-dec="1" data-suf="%">48.8%</b><p class="qd dn">▼ 1.2 pts below a coin flip</p></div>
-        <div class="quote"><p class="qlab">EDGE PER 5 DAYS</p><b class="qnum cnt" data-to="0.09" data-dec="2" data-pre="+" data-suf="%">+0.09%</b><p class="qd dn">▼ under ~0.25% trading costs</p></div>
+        <div class="quote"><p class="qlab">HOLDOUT · 2025–26</p><b class="qnum cnt" data-to="48.6" data-dec="1" data-suf="%">48.6%</b><p class="qd dn">▼ 1.4 pts below a coin flip</p></div>
+        <div class="quote"><p class="qlab">BULLISH CALLS, 5 DAYS · ALL YEARS</p><b class="qnum cnt" data-to="0.09" data-dec="2" data-pre="+" data-suf="%">+0.09%</b><p class="qd dn">▼ costs are ~0.25%; holdout alone −0.23%</p></div>
       </div>
     </div>
     <div class="col-text">
       <p class="kicker st s1">PRODUCT · ML EVALUATION</p>
       <h2 class="serif st s2"><a class="tl" href="https://parakh-bi78.vercel.app/" target="_blank" rel="noopener">Parakh<span class="ar">↗</span></a></h2>
-      <p class="sub muted st s3">Stock signals with receipts, for beginner Indian investors.</p>
+      <p class="sub muted st s3">Practise investing with fake money on real market history, for beginner Indian investors.</p>
       <dl class="dl">
         <div class="st s4"><dt>Problem</dt><dd>Beginners act on tips from Telegram groups and finfluencers that carry no track record, confidence or reasoning.</dd></div>
-        <div class="st s5"><dt>Result</dt><dd>A tuned LightGBM didn't beat a one-line reversal rule. On a held-out 2025–26 test, neither beat a coin flip, so the product competes on honesty instead: calibrated leans, "No call", and a public ledger nobody can edit.</dd></div>
+        <div class="st s5"><dt>Result</dt><dd>A tuned LightGBM didn't beat a one-line reversal rule. On a held-out 2025–26 test, neither reliably beat a coin flip, so the product became a time machine for practising on real crashes, beside daily calls in a public ledger nobody can edit.</dd></div>
         <div class="st s6"><dt>Key decision</dt><dd>Rules written down before testing, and the simpler model shipped. Choosing LightGBM on the only clean test would have been picking on luck.</dd></div>
       </dl>
-      <p class="links st s7"><a class="lnk" href="https://parakh-bi78.vercel.app/" target="_blank" rel="noopener">Live app <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/parakh" target="_blank" rel="noopener">Repo <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/parakh/blob/main/docs/decisions.md" target="_blank" rel="noopener">Decision log <span>↗</span></a></p>
+      <p class="links st s7"><a class="lnk" href="work/parakh/">Read the case study</a><a class="lnk" href="https://parakh-bi78.vercel.app/" target="_blank" rel="noopener">Live app <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/parakh" target="_blank" rel="noopener">Repo <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/parakh/blob/main/docs/decisions.md" target="_blank" rel="noopener">Decision log <span>↗</span></a></p>
     </div>
     <figure class="col-fig st sr s3">
+      <a class="shot" href="work/parakh/"><img src="work/parakh/screen-practice-desktop.png" width="1400" height="1000" loading="lazy" alt="Parakh's time machine during the 2020 crash, comparing your money with an index fund. Opens the case study."></a>
       <div class="panel" data-tabs>
         <div class="tabs" role="tablist" aria-label="Parakh results">
           <button class="tab" role="tab" type="button">Accuracy</button>
@@ -428,43 +434,43 @@ a.chip{text-decoration:none;cursor:pointer}
         <div class="chart">
           <div class="pane" role="tabpanel">
             <p class="ctitle">Share of calls that were right</p>
-            <svg viewBox="0 0 440 150" width="100%" role="img" aria-label="Calls right: 52.1% in research years 2019–24, 48.8% on the 2025–26 holdout, against a 50% coin flip">
+            <svg viewBox="0 0 440 150" width="100%" role="img" aria-label="Calls right: 52.1% in research years 2019–24, 48.6% on the 2025–26 holdout, against a 50% coin flip">
               <text x="0" y="30" font-family="Inter" font-size="13" fill="var(--ink)">Research 2019–24</text>
-              <rect class="gx" x="150" y="14" width="261" height="22" fill="var(--accent)"/>
+              <rect class="gx" x="150" y="14" width="229" height="22" fill="var(--accent)"/>
               <text class="cnt" data-to="52.1" data-dec="1" data-suf="%" x="440" y="30" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">52.1%</text>
               <text x="0" y="80" font-family="Inter" font-size="13" fill="var(--ink)">Holdout 2025–26</text>
-              <rect class="gx g2" x="150" y="64" width="244" height="22" fill="var(--muted)"/>
-              <text class="cnt" data-to="48.8" data-dec="1" data-suf="%" x="440" y="80" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">48.8%</text>
-              <line class="pop" x1="400" y1="4" x2="400" y2="108" stroke="var(--ink)" stroke-dasharray="3 3"/>
-              <text class="pop" x="400" y="128" font-family="JetBrains Mono" font-size="12" fill="var(--muted)" text-anchor="middle">coin flip 50%</text>
+              <rect class="gx g2" x="150" y="64" width="214" height="22" fill="var(--muted)"/>
+              <text class="cnt" data-to="48.6" data-dec="1" data-suf="%" x="440" y="80" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">48.6%</text>
+              <line class="pop" x1="370" y1="4" x2="370" y2="108" stroke="var(--ink)" stroke-dasharray="3 3"/>
+              <text class="pop" x="370" y="128" font-family="JetBrains Mono" font-size="12" fill="var(--muted)" text-anchor="middle">coin flip 50%</text>
             </svg>
-            <p class="note">Bars start at 0. Neither holdout result is statistically significant.</p>
+            <p class="note">Bars start at 0. The holdout result is not statistically significant. Model card, 23 Oct 2026 run.</p>
           </div>
           <div class="pane" role="tabpanel" hidden>
             <p class="ctitle">Rank IC t-statistic: is the edge more than chance?</p>
-            <svg viewBox="0 0 440 150" width="100%" role="img" aria-label="t-statistics: reversal rule 2.39 on 2019–24, LightGBM 1.80 on 2019–24, reversal rule 0.98 on the 2025–26 holdout">
+            <svg viewBox="0 0 440 150" width="100%" role="img" aria-label="t-statistics: reversal rule 2.39 on 2019–24, LightGBM 1.57 on 2019–24, reversal rule 0.83 on the 2025–26 holdout">
               <text x="0" y="30" font-family="Inter" font-size="13" fill="var(--ink)">Rule, 2019–24</text>
               <rect class="gx" x="150" y="14" width="207" height="22" fill="var(--accent)"/>
               <text class="cnt" data-to="2.39" data-dec="2" x="440" y="30" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">2.39</text>
               <text x="0" y="74" font-family="Inter" font-size="13" fill="var(--ink)">LightGBM, 2019–24</text>
-              <rect class="gx g2" x="150" y="58" width="156" height="22" fill="var(--muted)"/>
-              <text class="cnt" data-to="1.80" data-dec="2" x="440" y="74" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">1.80</text>
+              <rect class="gx g2" x="150" y="58" width="136" height="22" fill="var(--muted)"/>
+              <text class="cnt" data-to="1.57" data-dec="2" x="440" y="74" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">1.57</text>
               <text x="0" y="118" font-family="Inter" font-size="13" fill="var(--ink)">Rule, holdout</text>
-              <rect class="gx g3" x="150" y="102" width="85" height="22" fill="var(--muted)"/>
-              <text class="cnt" data-to="0.98" data-dec="2" x="440" y="118" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">0.98</text>
+              <rect class="gx g3" x="150" y="102" width="72" height="22" fill="var(--muted)"/>
+              <text class="cnt" data-to="0.83" data-dec="2" x="440" y="118" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">0.83</text>
             </svg>
             <p class="note">Only the rule cleared the pre-set bar on 2019–24. On the holdout, it didn't.</p>
           </div>
           <div class="pane" role="tabpanel" hidden>
             <p class="ctitle">Average 5-day return vs the NIFTY 50, all years</p>
-            <svg viewBox="0 0 440 150" width="100%" role="img" aria-label="Bullish-lean stocks beat the index by 0.09%, bearish-lean lagged by 0.10%, while typical trading costs are about 0.25%">
+            <svg viewBox="0 0 440 150" width="100%" role="img" aria-label="Bullish-lean stocks beat the index by 0.09%, bearish-lean lagged by 0.08%, while typical trading costs are about 0.25%">
               <line x1="230" y1="4" x2="230" y2="128" stroke="var(--rule)"/>
               <text x="0" y="30" font-family="Inter" font-size="13" fill="var(--ink)">Bullish lean</text>
               <rect class="gx" x="230" y="14" width="54" height="22" fill="var(--up)"/>
               <text class="cnt" data-to="0.09" data-dec="2" data-pre="+" data-suf="%" x="440" y="30" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">+0.09%</text>
               <text x="0" y="74" font-family="Inter" font-size="13" fill="var(--ink)">Bearish lean</text>
-              <rect class="gx rt g2" x="170" y="58" width="60" height="22" fill="var(--down)"/>
-              <text class="cnt" data-to="0.10" data-dec="2" data-pre="−" data-suf="%" x="440" y="74" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">−0.10%</text>
+              <rect class="gx rt g2" x="182" y="58" width="48" height="22" fill="var(--down)"/>
+              <text class="cnt" data-to="0.08" data-dec="2" data-pre="−" data-suf="%" x="440" y="74" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">−0.08%</text>
               <text x="0" y="118" font-family="Inter" font-size="13" fill="var(--ink)">Trading costs</text>
               <rect class="gx g3" x="230" y="102" width="150" height="22" fill="none" stroke="var(--ink)" stroke-dasharray="4 3"/>
               <text x="440" y="118" font-family="JetBrains Mono" font-size="13" fill="var(--ink)" text-anchor="end">~0.25%</text>
@@ -476,7 +482,7 @@ a.chip{text-decoration:none;cursor:pointer}
     </figure>
     <div class="receipt st s7 full">
       <span><b class="cnt" data-to="51">51</b> logged decisions</span>
-      <span><b class="cnt" data-to="2181">2,181</b> holdout calls</span>
+      <span><b class="cnt" data-to="2206">2,206</b> holdout calls</span>
       <span><b class="cnt" data-to="82">82</b> tests in CI</span>
       <span>edge <b>&lt; 0.25%</b> trading costs</span>
     </div>
@@ -515,6 +521,7 @@ a.chip{text-decoration:none;cursor:pointer}
         <div class="st s6"><dt>Key decision</dt><dd>Test plans pre-registered before running the numbers, and failures reported in the same table as passes.</dd></div>
       </dl>
       <p class="links st s7"><a class="lnk" href="https://aqi-sql.onrender.com/" target="_blank" rel="noopener">Live dashboard <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/aqi-sql" target="_blank" rel="noopener">Repo <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/aqi-sql/blob/main/FINDINGS.md" target="_blank" rel="noopener">Findings memo <span>↗</span></a></p>
+      <p class="wake st s7">Free hosting: the first load can take up to a minute.</p>
     </div>
     <figure class="col-fig st sl s3">
       <div class="panel" data-tabs>
@@ -578,7 +585,7 @@ a.chip{text-decoration:none;cursor:pointer}
       <span><b class="cnt" data-to="37">37</b> stations</span>
       <span><b>2015–2026</b></span>
       <span><b class="cnt" data-to="32">32</b> SQL queries</span>
-      <span>future test: <b>2 of 3</b> periods passed</span>
+      <span>pre-registered future test: <b>failed</b> (1 of 2 periods); a third, added later, passed</span>
     </div>
   </article>
 
@@ -607,6 +614,7 @@ a.chip{text-decoration:none;cursor:pointer}
         <div class="st s6"><dt>Key decision</dt><dd>Hallucinations counted separately from misses, and a language-bias gap measured and documented rather than hidden.</dd></div>
       </dl>
       <p class="links st s7"><a class="lnk" href="https://talentscout-n2bb.onrender.com/" target="_blank" rel="noopener">Live app <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/TalentScout" target="_blank" rel="noopener">Repo <span>↗</span></a><a class="lnk" href="https://github.com/vanshajvr/TalentScout/blob/main/evals/README.md" target="_blank" rel="noopener">Eval report <span>↗</span></a></p>
+      <p class="wake st s7">Free hosting: the first load can take up to a minute.</p>
     </div>
     <figure class="col-fig st sr s3">
       <div class="panel" data-tabs>
@@ -855,7 +863,7 @@ a.chip{text-decoration:none;cursor:pointer}
   <div class="numgrid">
     <a class="hstat" href="#p-ecom"><b class="cnt" data-to="110" data-suf="M">110M</b><span class="muted" style="font-size:14px">shopping events analysed in SQL</span></a>
     <a class="hstat" href="#p-aqi"><b class="cnt" data-to="120" data-suf="K">120K</b><span class="muted" style="font-size:14px">station-days of air-quality data</span></a>
-    <a class="hstat" href="#p-parakh"><b class="cnt" data-to="9917">9,917</b><span class="muted" style="font-size:14px">stock calls backtested</span></a>
+    <a class="hstat" href="#p-parakh"><b class="cnt" data-to="9937">9,937</b><span class="muted" style="font-size:14px">stock calls backtested</span></a>
     <a class="hstat" href="#p-settled"><b class="cnt" data-to="191">191</b><span class="muted" style="font-size:14px">automated tests across Parakh and Settled</span></a>
   </div>
 </section>
@@ -944,7 +952,7 @@ a.chip{text-decoration:none;cursor:pointer}
 </div>
 </main>
 
-<footer class="wrap"><p class="foot">© 2027 Vanshaj Verma · Plain HTML, CSS and JavaScript · Project numbers link to their public repos; internship numbers link to their section here, since that work is not public.</p></footer>
+<footer class="wrap"><p class="foot">© 2027 Vanshaj Verma · Plain HTML, CSS and JavaScript · Project numbers link to their public repos; internship numbers link to their section here.</p></footer>
 
 <script>
 (function () {

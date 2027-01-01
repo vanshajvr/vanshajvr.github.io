@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parakh case study – Vanshaj Verma</title>
+<meta name="description" content="I tested whether a stock signal could beat the NIFTY 50. It couldn't do so reliably, so I rebuilt the product around practice.">
+<meta property="og:title" content="Parakh case study – Vanshaj Verma">
+<meta property="og:description" content="The signal couldn't beat a coin flip, so I changed the product.">
+<meta property="og:image" content="https://vanshajvr.github.io/work/parakh/screen-practice-desktop.png">
+<meta property="og:url" content="https://vanshajvr.github.io/work/parakh/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://vanshajvr.github.io/work/parakh/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F766E'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' fill='white' text-anchor='middle'%3Evv%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../case.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a href="/#p-parakh">← All work</a>
+  <div><a href="/resume.pdf">Resume</a><a href="/#contact">Contact</a><button class="theme" type="button" aria-label="Toggle dark mode">◐</button></div>
+</div></nav>
+
+<main class="wrap">
+  <header class="head">
+    <p class="kicker">Parakh · case study</p>
+    <h1>The signal couldn't beat a coin flip, so I changed the product.</h1>
+    <p class="lede">Parakh began as a stock-prediction app for beginner Indian investors. My own test showed the predictions weren't reliable, so its core became a place to practise with fake money and real market history.</p>
+    <p class="links"><a href="https://parakh-bi78.vercel.app/" target="_blank" rel="noopener">Open the live app</a><a href="https://github.com/vanshajvr/parakh" target="_blank" rel="noopener">Code</a><a href="https://github.com/vanshajvr/parakh/blob/main/docs/model-card.md" target="_blank" rel="noopener">Model card</a><a href="https://github.com/vanshajvr/parakh/blob/main/docs/decisions.md" target="_blank" rel="noopener">All 51 decisions</a></p>
+  </header>
+
+  <dl class="facts">
+    <div><dt>For</dt><dd>Beginner investors in India, in English and Hindi</dd></div>
+    <div><dt>Built with</dt><dd>Python, LightGBM, PostgreSQL, FastAPI, React, TypeScript</dd></div>
+    <div><dt>Status</dt><dd>Live, with daily calls scored in public since October 2026</dd></div>
+  </dl>
+
+  <figure>
+    <img src="screen-practice-desktop.png" width="1400" height="1000" alt="Parakh's time machine on 14 May 2020: your money is at ₹93,728, against ₹73,804 for the same money left in an index fund.">
+    <figcaption>The time machine, paused partway through the 2020 crash. The dashed line is the same money left in an index fund.</figcaption>
+  </figure>
+
+  <section class="text">
+    <h2>The problem</h2>
+    <p>Many beginners act on stock tips from Telegram groups and finfluencers. The tips rarely come with a track record, a confidence level or a reason. I wanted to build signals that showed all three.</p>
+    <p>That only works if the signal is real, so the first job was to find out.</p>
+  </section>
+
+  <section class="text">
+    <h2>How I tested it</h2>
+    <p>The question: will a large stock beat the NIFTY 50 over the next five trading days? With an edge this small, trying many models and keeping the best one mostly finds luck. So I wrote down the rules first:</p>
+    <ul>
+      <li>Choose a model using 2019–2024 only. Keep 2025 onwards as a holdout that is reported but never used to choose.</li>
+      <li>To pass, a model needs a t-statistic of at least 2, no more than one negative year, and calibration error of 2% or less.</li>
+      <li>A complex model has to beat a one-line rule by a set margin. Otherwise the simple rule ships.</li>
+    </ul>
+    <p>The one-line rule says that last week's laggards tend to do better next week.</p>
+  </section>
+
+  <section class="text">
+    <h2>What I found</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col">Model</th><th scope="col">2019–24 t-stat</th><th scope="col">2019–24 calls right</th><th scope="col">Holdout calls right</th></tr></thead>
+      <tbody>
+        <tr class="pick"><td>One-line rule (shipped)</td><td>2.39</td><td>52.1%</td><td>48.6%</td></tr>
+        <tr><td>LightGBM, 15 features</td><td>1.57</td><td>51.9%</td><td>50.7%</td></tr>
+        <tr><td>Logistic regression</td><td>1.05</td><td>50.4%</td><td>51.2%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">From the model card for the 23 October 2026 run. Yahoo revises past prices, so these figures move slightly between retrains.</p>
+    <p>Only the one-line rule passed on the research years. On the holdout it was right 48.6% of the time, and none of the three models was statistically better than chance.</p>
+    <p>Across all years, bullish calls beat the index by 0.09% over five days and bearish calls trailed it by 0.08%. A round trip costs about 0.25% to trade. On the holdout alone, bullish calls trailed the index by 0.23%.</p>
+    <p>LightGBM did better on the holdout, but switching to it would have meant choosing on the one test I had promised not to use. The simple rule stayed.</p>
+  </section>
+
+  <div class="split">
+    <section class="text">
+      <h2>What I changed</h2>
+      <p>A signals-only app would have been an honest dead end for its users. The useful lesson for a beginner is how hard stock picking is, and that is easier to learn by trying it than by reading about it.</p>
+      <p>So I made a time machine the core of the product. You invest virtual money through a real period, such as the 2020 crash, with realistic charges. When the market falls sharply, the game stops and asks what you'll do. At the end, a report card compares you with simply holding an index fund.</p>
+      <p>To keep it focused, I cut accounts, leaderboards and a live prediction game. Leaderboards reward gambling, and live calls take five days to teach anything.</p>
+      <p>The daily calls stayed, with their record beside them. I also removed a "Stronger edge" label after finding that those calls did no better than the rest.</p>
+    </section>
+    <figure>
+      <img src="screen-practice-phone-hi.png" width="520" height="1125" loading="lazy" alt="Parakh on a phone in Hindi. The NIFTY 50 has fallen 11.2% in two weeks, and the game offers three choices: hold, sell everything or buy more.">
+      <figcaption>In Hindi: the market has just fallen 11.2%. Hold, sell everything or buy more?</figcaption>
+    </figure>
+  </div>
+
+  <section class="text">
+    <h2>What went wrong</h2>
+    <p><strong>A bug made a good year look bad.</strong> The step that turns scores into probabilities was fitted on about one year of noisy data. For 2021 it flipped the model's ranking upside down. I refitted it on several years of out-of-sample scores, and the model now makes no call when the evidence points the wrong way.</p>
+    <p><strong>A week of calls never went out, and nothing complained.</strong> From 2 to 6 November, GitHub started the daily job hours late and the price source had already dropped the day's close. Every run still reported "ok". I added more runs and an alert for missed days, then moved to an outside scheduler after another miss on 16 November.</p>
+    <p>Those days are still gaps in the record. Calls must be published before the market opens, and the database rejects any later edit, including mine.</p>
+  </section>
+
+  <figure>
+    <img src="screen-today-desktop.png" width="1400" height="1000" loading="lazy" alt="Parakh's Today page for 24 December 2026, showing 50.3% of 169 scored live calls right, next to 51.3% in testing.">
+    <figcaption>The Today page for 24 December 2026: 50.3% of 169 scored live calls were right.</figcaption>
+  </figure>
+
+  <section class="text">
+    <h2>Limits and what's next</h2>
+    <ul>
+      <li>The 20 stocks are today's large companies, so those that dropped out of the index since 2019 are missing. Testing with each month's actual index members is planned.</li>
+      <li>The model sees only price and volume, not news, earnings or fundamentals.</li>
+      <li>I haven't yet published evidence that the time machine changes how beginners behave. The guide for testing it with 5–10 of them is written.</li>
+    </ul>
+    <p class="small">Parakh is an educational project. It isn't investment advice and isn't registered with SEBI.</p>
+  </section>
+
+  <footer class="foot"><a href="/#p-aqi">Next project: What drives Delhi's air pollution?</a></footer>
+</main>
+<script>
+document.querySelector('.theme').addEventListener('click',function(){
+  var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+  r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}
+});
+</script>
+</body>
+</html>
