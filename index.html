@@ -316,6 +316,12 @@ a.chip{text-decoration:none;cursor:pointer}
 .proj{scroll-margin-top:120px}#x-diversio,#x-csir{scroll-margin-top:100px}
 /* small-screen nav */
 @media (max-width:600px){.nav .wrap{gap:10px}.navlinks{width:100%;justify-content:space-between;gap:8px;font-size:14px}}
+
+/* byline */
+.byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 26px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.02em;color:var(--muted)}
+.byline strong{font-family:Inter,sans-serif;font-weight:600;font-size:17px;letter-spacing:0;color:var(--ink)}
+.byline .sep{color:var(--rule)}
+@media (max-width:520px){.byline .s2{display:none}.byline span:last-child{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -342,19 +348,18 @@ a.chip{text-decoration:none;cursor:pointer}
 <div class="wrap" id="top">
   <!-- HERO -->
   <header class="hero" id="hero">
-    <p class="label eyebrow fade lab" style="margin-bottom:28px">NSUT '27 · INSTRUMENTATION &amp; CONTROL ENGINEERING</p>
+    <p class="byline fade lab"><strong>Vanshaj Verma</strong><span class="sep">·</span><span>NSUT '27</span><span class="sep s2">·</span><span>Instrumentation &amp; Control</span></p>
     <h1 class="serif" aria-label="I build things that show their receipts.">
       <span class="tline" data-line aria-hidden="true">I build things</span>
       <span class="tline" data-line aria-hidden="true">that show their</span>
       <span class="tline" aria-hidden="true"><span class="rcpt" data-line>receipts.</span></span>
     </h1>
-    <p class="intro muted fade f1">Final-year Instrumentation &amp; Control engineer. At CSIR-NPL, India's national metrology lab, every number came with an uncertainty. I bring that habit to every project: test the claim before shipping it, and publish the result even when it's a null.</p>
+    <p class="intro muted fade f1">At CSIR-NPL, India's national metrology lab, every number came with an uncertainty. I bring that habit to every project: test the claim before shipping it, and publish the result even when it's a null.</p>
     <div class="ctas fade f2" id="resumes">
       <a href="resume.pdf" class="btn" target="_blank" rel="noopener">Resume <span class="arr">↓</span></a>
       <a href="https://github.com/vanshajvr" class="btn ghost" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
       <a href="https://www.linkedin.com/in/vanshajverma60" class="btn ghost" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
     </div>
-    <p class="roles mono muted fade f2">SDE intern, Diversio · Research intern, CSIR-NPL · NSUT '27</p>
     <div class="hstats fade f3">
       <a class="hstat" href="#work"><b class="cnt" data-to="5">5</b><span class="muted" style="font-size:14px">projects, each with a public repo</span></a>
       <a class="hstat" href="#x-csir"><b class="cnt" data-to="134806">134,806</b><span class="muted" style="font-size:14px">lab measurements analysed at CSIR-NPL</span></a>
