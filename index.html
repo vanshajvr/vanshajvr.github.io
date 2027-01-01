@@ -313,6 +313,7 @@ a.chip{text-decoration:none;cursor:pointer}
 .rail a.act,.rail a:hover{color:var(--ink);border-left-color:var(--accent)}
 @media (min-width:1360px){.rail{left:24px;top:50%;transform:translateY(-50%);flex-direction:column}.rail a span{opacity:0;transition:opacity .25s ease}.rail:hover a span,.rail a.act span{opacity:1}}
 @media (max-width:1359px){.rail{left:0;right:0;top:var(--navh,64px);overflow-x:auto;scrollbar-width:none;padding:8px 24px;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}.rail::-webkit-scrollbar{display:none}.rail a{flex:none;border-left:0;border-bottom:2px solid transparent}.rail a.act,.rail a:hover{border-bottom-color:var(--accent)}}
+.edu{display:flex;flex-wrap:wrap;gap:8px 56px;padding:18px 0;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent)}.edu>p{flex:0 0 200px;margin:0;font-size:14px}.edu>div{flex:1 1 480px;min-width:0}.edu h3{margin:0;font-size:clamp(20px,3vw,24px);line-height:1.2}.edu div p{margin:4px 0 0;font-size:15px}
 .proj{scroll-margin-top:120px}#x-diversio,#x-csir{scroll-margin-top:100px}
 /* small-screen nav */
 @media (max-width:600px){.nav .wrap{gap:10px}.navlinks{width:100%;justify-content:space-between;gap:8px;font-size:14px}}
@@ -904,6 +905,21 @@ a.chip{text-decoration:none;cursor:pointer}
     <span><b class="cnt" data-to="57">57</b> sessions</span>
     <span><b>15–20</b> versioned script iterations</span>
     <span>manual/LabVIEW → <b>Python</b></span>
+  </div>
+  <div id="education" style="margin-top:72px;scroll-margin-top:100px">
+    <p class="kicker st s1" style="margin-bottom:24px">EDUCATION</p>
+    <div class="edu">
+      <p class="mono muted">2023 – 2027<br>New Delhi</p>
+      <div><h3 class="serif">B.Tech, Instrumentation &amp; Control Engineering</h3><p class="muted">Netaji Subhas University of Technology (NSUT)</p></div>
+    </div>
+    <div class="edu">
+      <p class="mono muted">2022<br>Najafgarh, New Delhi</p>
+      <div><h3 class="serif">Class XII, AISSCE (CBSE)</h3><p class="muted">Dhruva Public School</p></div>
+    </div>
+    <div class="edu">
+      <p class="mono muted">2020<br>Bulandshahr</p>
+      <div><h3 class="serif">Class X, AISSE (CBSE)</h3><p class="muted">Renaissance School</p></div>
+    </div>
   </div>
 </section>
 
